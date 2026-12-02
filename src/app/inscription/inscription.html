@@ -1,0 +1,31 @@
+@if (conference) {
+
+  <div class="inscription">
+
+    <h2>Inscription à la conférence</h2>
+
+    <p class="param">Paramètre de l'URL : id = {{ conference.id }}</p>
+
+    <h3>{{ conference.title | uppercase }}</h3>
+    <p>{{ conference.description }}</p>
+
+    <p><strong>Date :</strong> {{ conference.date | date:'dd/MM/yyyy' }}</p>
+    <p><strong>Lieu :</strong> {{ conference.place }}</p>
+    <p><strong>Places restantes :</strong> {{ placesRestantes }}</p>
+
+    @if (placesRestantes > 0) {
+      <button (click)="confirmer()">Confirmer l'inscription</button>
+    } @else {
+      <p class="complet">Cette conférence est complète.</p>
+    }
+
+    <a routerLink="/conferences">← Retour aux conférences</a>
+
+  </div>
+
+} @else {
+
+  <p class="empty">Conférence introuvable.</p>
+  <p class="empty"><a routerLink="/conferences">← Retour aux conférences</a></p>
+
+}

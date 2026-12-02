@@ -1,0 +1,30 @@
+.inscription {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 20px;
+  border: 2px solid #2563eb;
+  border-radius: 12px;
+  background-color: #f8fafc;
+}
+
+.inscription h2, .inscription h3 { color: #2563eb; text-align: center; }
+
+.param { text-align: center; color: gray; font-size: 14px; }
+
+button {
+  width: 100%;
+  margin: 10px 0 15px;
+  padding: 10px 20px;
+  background: green;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.complet { color: red; font-weight: bold; text-align: center; }
+
+.empty { text-align: center; color: gray; font-size: 18px; }
+
+a { color: #2563eb; text-decoration: none; }

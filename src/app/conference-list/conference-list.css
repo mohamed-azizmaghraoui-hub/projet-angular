@@ -1,0 +1,98 @@
+
+h2 {
+  text-align: center;
+  color: #2563eb;
+  margin-bottom: 25px;
+}
+
+/* Barre de recherche */
+.search-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+
+.search-container input {
+  width: 350px;
+  padding: 12px;
+  border: 2px solid #2563eb;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+}
+
+.search-container input:focus {
+  border-color: #1d4ed8;
+  box-shadow: 0 0 5px rgba(37, 99, 235, 0.3);
+}
+
+/* Liste des conférences */
+.conference-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.conference {
+  width: 300px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 20px;
+  background-color: #f8fafc;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.conference h3 {
+  color: #2563eb;
+  text-align: center;
+}
+
+.conference p {
+  color: #333;
+  margin: 12px 0;
+}
+
+/* Boutons */
+button {
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.btn-vert {
+  background-color: green;
+}
+
+.btn-orange {
+  background-color: orange;
+}
+
+.btn-rouge {
+  background-color: red;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+/* Aucun résultat */
+.empty {
+  text-align: center;
+  color: gray;
+  font-size: 18px;
+}
+.conference {
+  cursor: pointer;
+}
+
+.conference.selected {
+  border: 2px solid #2563eb;
+  background-color: #e0ecff;
+}

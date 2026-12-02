@@ -1,0 +1,41 @@
+.details {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 20px;
+  border: 2px solid #2563eb;
+  border-radius: 12px;
+  background-color: #f8fafc;
+}
+
+.details h2,
+.details h3 {
+  color: #2563eb;
+  text-align: center;
+}
+
+button {
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.btn-vert { background-color: green; }
+.btn-orange { background-color: orange; }
+.btn-rouge { background-color: red; }
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.empty {
+  text-align: center;
+  color: gray;
+  font-size: 18px;
+  margin-top: 30px;
+}

@@ -1,0 +1,69 @@
+<section class="conference-form">
+  <h2>Ajouter une conférence</h2>
+
+  <form [formGroup]="conferenceForm" (ngSubmit)="ajouterConference()" novalidate>
+    <label for="title">Titre</label>
+    <input
+      id="title"
+      type="text"
+      formControlName="title"
+      aria-describedby="title-error"
+    />
+    @if (conferenceForm.controls.title.invalid && conferenceForm.controls.title.touched) {
+      <p class="error" id="title-error">Le titre est obligatoire.</p>
+    }
+
+    <label for="description">Description</label>
+    <textarea
+      id="description"
+      formControlName="description"
+      aria-describedby="description-error"
+    ></textarea>
+    @if (conferenceForm.controls.description.invalid && conferenceForm.controls.description.touched) {
+      <p class="error" id="description-error">La description est obligatoire.</p>
+    }
+
+    <label for="date">Date</label>
+    <input id="date" type="date" formControlName="date" />
+
+    <label for="place">Lieu</label>
+    <input id="place" type="text" formControlName="place" />
+
+    <label for="maxParticipants">Nombre maximal de participants</label>
+    <input
+      id="maxParticipants"
+      type="number"
+      formControlName="maxParticipants"
+    />
+
+    <button type="submit" [disabled]="conferenceForm.invalid">Ajouter</button>
+  </form>
+
+  @if (confirmation()) {
+    <p class="confirmation" role="status">{{ confirmation() }}</p>
+  }
+  @if (errorMessage()) {
+    <p class="error" role="alert">{{ errorMessage() }}</p>
+  }
+
+  @if (addedConferences().length > 0) {
+    <section class="added-conferences" aria-labelledby="added-conferences-title">
+      <h3 id="added-conferences-title">Conférences ajoutées</h3>
+      @for (addedConference of addedConferences(); track addedConference.id) {
+        <article>
+          <h4>{{ addedConference.title }}</h4>
+          <p>{{ addedConference.description }}</p>
+          @if (addedConference.date) {
+            <p><strong>Date :</strong> {{ addedConference.date }}</p>
+          }
+          @if (addedConference.place) {
+            <p><strong>Lieu :</strong> {{ addedConference.place }}</p>
+          }
+          @if (addedConference.maxParticipants !== null) {
+            <p><strong>Participants maximum :</strong> {{ addedConference.maxParticipants }}</p>
+          }
+        </article>
+      }
+    </section>
+  }
+</section>

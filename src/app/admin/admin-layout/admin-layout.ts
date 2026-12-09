@@ -24,6 +24,10 @@ export const ADMIN_ROUTES: Routes = [
         path: 'users',
         loadComponent: () => import('../users/users').then(m => m.Users),
       },
+      {
+        path: 'conferences/ajouter',
+        loadComponent: () => import('../add-conference/add-conference').then(m => m.AddConference),
+      },
     ],
   },
 ];

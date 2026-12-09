@@ -1,15 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
-interface Conference {
-  id: number;
-  title: string;
-  description: string;
-  date: Date;
-  place: string;
-  maxParticipants: number;
-  nbParticipants: number;
-}
+import { Conference } from '../services/conference.service';
 
 @Component({
   selector: 'app-conference-details',

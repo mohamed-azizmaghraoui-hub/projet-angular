@@ -5,11 +5,16 @@
   <input
     type="text"
     placeholder="Rechercher une conférence..."
-    [(ngModel)]="searchText"
+    [ngModel]="searchText()"
+    (ngModelChange)="searchText.set($event)"
   />
 </div>
 
-@if (conferencesFiltrees.length === 0) {
+@if (loading()) {
+  <p class="empty">Chargement des conférences...</p>
+} @else if (errorMessage()) {
+  <p class="empty">{{ errorMessage() }}</p>
+} @else if (conferencesFiltrees().length === 0) {
 
   <p class="empty">
     Aucune conférence trouvée.
@@ -19,11 +24,11 @@
 
   <div class="conference-container">
 
-    @for (conference of conferencesFiltrees; track conference.id) {
+    @for (conference of conferencesFiltrees(); track conference.id) {
 
       <div
         class="conference"
-        [class.selected]="conference === selectedConference"
+        [class.selected]="conference === selectedConference()"
         (click)="selectConference(conference)"
       >
 
@@ -63,6 +68,6 @@
 
 <!-- Composant fils : détails de la conférence sélectionnée -->
 <app-conference-details
-  [conference]="selectedConference"
+  [conference]="selectedConference()"
   (inscription)="onInscription($event)"
 ></app-conference-details>

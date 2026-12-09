@@ -12,6 +12,16 @@ ng serve
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+## Local API
+
+Conference data is served by JSON Server. Start it in a separate terminal before using the application:
+
+```bash
+npm run api
+```
+
+The API reads and updates conferences in `db.json` at `http://localhost:3000/conferences`.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:

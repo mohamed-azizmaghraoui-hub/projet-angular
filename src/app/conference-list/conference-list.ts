@@ -1,9 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ConferenceDetails } from '../conference-details/conference-details';
-import { ConferenceData, Conference } from '../conference-data';
+import { ConferenceService, Conference } from '../services/conference.service';
 
 @Component({
   selector: 'app-conference-list',
@@ -11,27 +11,36 @@ import { ConferenceData, Conference } from '../conference-data';
   templateUrl: './conference-list.html',
   styleUrl: './conference-list.css'
 })
-export class ConferenceList {
+export class ConferenceList implements OnInit {
 
   private router = inject(Router);
-  private data = inject(ConferenceData);
+  private data = inject(ConferenceService);
 
   // Barre de recherche
-  searchText: string = '';
+  searchText = signal('');
 
-  // Conférence sélectionnée (envoyée au composant fils)
-  selectedConference: Conference | null = null;
+  selectedConference = signal<Conference | null>(null);
 
-  // Liste des conférences (fournie par le service)
-  conferences: Conference[] = this.data.conferences;
-
-  // Rechercher les conférences par titre
-  get conferencesFiltrees(): Conference[] {
-    return this.conferences.filter(conference =>
-      conference.title.toLowerCase().includes(
-        this.searchText.trim().toLowerCase()
-      )
+  conferences = this.data.conferences;
+  loading = signal(true);
+  errorMessage = signal('');
+  conferencesFiltrees = computed(() => {
+    const searchText = this.searchText().trim().toLowerCase();
+    return this.conferences().filter(conference =>
+      conference.title.toLowerCase().includes(searchText),
     );
+  });
+
+  ngOnInit(): void {
+    this.data.getAll().subscribe({
+      next: () => {
+        this.loading.set(false);
+      },
+      error: () => {
+        this.errorMessage.set('Impossible de charger les conférences.');
+        this.loading.set(false);
+      },
+    });
   }
 
   placesRestantes(conference: Conference): number {
@@ -40,7 +49,7 @@ export class ConferenceList {
 
   // Appelée au clic sur une carte de la liste
   selectConference(conference: Conference): void {
-    this.selectedConference = conference;
+    this.selectedConference.set(conference);
   }
 
   // Appelée quand le fils émet l'événement (inscription) :

@@ -1,0 +1,40 @@
+{
+  "conferences": [
+    {
+      "id": 1,
+      "title": "Angular 21",
+      "description": "Introduction au développement avec Angular",
+      "date": "2026-12-10",
+      "place": "Tunis",
+      "maxParticipants": 50,
+      "nbParticipants": 35
+    },
+    {
+      "id": 2,
+      "title": "Intelligence artificielle",
+      "description": "Découverte de l’intelligence artificielle",
+      "date": "2026-12-15",
+      "place": "Sousse",
+      "maxParticipants": 30,
+      "nbParticipants": 25
+    },
+    {
+      "id": 3,
+      "title": "Développement Web",
+      "description": "Les technologies modernes du Web",
+      "date": "2026-12-20",
+      "place": "Sfax",
+      "maxParticipants": 40,
+      "nbParticipants": 40
+    },
+    {
+      "title": "hhhh",
+      "description": "h",
+      "date": "",
+      "place": "",
+      "maxParticipants": 50,
+      "nbParticipants": 0,
+      "id": 4
+    }
+  ]
+}
